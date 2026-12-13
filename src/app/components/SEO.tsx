@@ -1,39 +1,17 @@
 import { useEffect } from "react";
+import { useLang } from "../i18n";
 
-interface SEOProps {
-  title?: string;
-  description?: string;
-  keywords?: string;
-}
+// Page title and description in the visitor's language. The static tags in
+// index.html (French) are what link previews and search engines read.
+export function SEO({ title, description }: { title?: string; description?: string }) {
+  const { c } = useLang();
+  const fullTitle = title ? `${title} | Aouragh Dhiaeddine` : c.meta.title;
+  const desc = description || c.meta.description;
 
-export function SEO({ 
-  title = "AOURAGH DHIAEDDINE - Développeur Full-Stack",
-  description = "Portfolio professionnel de AOURAGH DHIAEDDINE, développeur Full-Stack spécialisé en React, Node.js, MongoDB. Diplômé en Réseaux et Systèmes Distribués (USTHB).",
-  keywords = "développeur full-stack, react, node.js, mongodb, portfolio, web development, USTHB, Algérie"
-}: SEOProps) {
-  
   useEffect(() => {
-    // Update title
-    document.title = title;
-    
-    // Update meta description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute('content', description);
-    
-    // Update meta keywords
-    let metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (!metaKeywords) {
-      metaKeywords = document.createElement('meta');
-      metaKeywords.setAttribute('name', 'keywords');
-      document.head.appendChild(metaKeywords);
-    }
-    metaKeywords.setAttribute('content', keywords);
-  }, [title, description, keywords]);
+    document.title = fullTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", desc);
+  }, [fullTitle, desc]);
 
   return null;
 }

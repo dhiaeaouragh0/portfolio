@@ -1,290 +1,162 @@
-import { motion } from "motion/react";
-import { Mail, Phone, Github, MapPin, Send } from "lucide-react";
-import { useState } from "react";
-import { SEO } from "../components/SEO";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { CheckCircle2, Github, Mail, MapPin, MessageCircle, Phone, Send, XCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { SEO } from "../components/SEO";
+import { PageHeader, Reveal } from "../components/Kit";
+import { useLang } from "../i18n";
+import { CONTACT } from "../content";
+
+type Status = "idle" | "loading" | "success" | "error";
+const EMPTY = { name: "", email: "", subject: "", message: "" };
+
+const inputClass =
+  "w-full rounded-xl border border-white/10 bg-[#0a0a0f] px-4 py-3 text-white placeholder:text-zinc-600 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/20";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const { c } = useLang();
+  const t = c.contactPage;
+  const [form, setForm] = useState(EMPTY);
+  const [status, setStatus] = useState<Status>("idle");
 
-  const [status, setStatus] = useState<"idle" | "success" | "error" | "loading">("idle");
-
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-
-  try {
-    setStatus("loading");
-
-    await emailjs.send(
-      import.meta.env.VITE_EMAILJS_SERVICE_ID,
-      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-      {
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-      },
-      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-    );
-
-    setStatus("success");
-    setFormData({ name: "", email: "", subject: "", message: "" });
-
-    setTimeout(() => setStatus("idle"), 3000);
-  } catch (error) {
-    console.error("EmailJS Error:", error);
-    setStatus("error");
-    setTimeout(() => setStatus("idle"), 3000);
-  }
-};
-
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    if (status === "success" || status === "error") setStatus("idle");
   };
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "dhiaeaouragh0@gmail.com",
-      href: "mailto:dhiaeaouragh0@gmail.com",
-      color: "#8b5cf6",
-    },
-    {
-      icon: Phone,
-      label: "Téléphone",
-      value: "+213 555 233 492",
-      href: "tel:+213555233492",
-      color: "#6d28d9",
-    },
-    {
-      icon: Github,
-      label: "GitHub",
-      value: "dhiaeaouragh0",
-      href: "https://github.com/dhiaeaouragh0",
-      color: "#5b21b6",
-    },
-    {
-      icon: MapPin,
-      label: "Localisation",
-      value: "Algérie Kouba",
-      href: "#",
-      color: "#7c3aed",
-    },
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        { ...form },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      );
+      setStatus("success");
+      setForm(EMPTY);
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      setStatus("error");
+    }
+  };
+
+  const direct = [
+    { icon: MessageCircle, label: t.whatsapp, value: CONTACT.phone, href: CONTACT.whatsapp },
+    { icon: Mail, label: c.contactPage.email, value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+    { icon: Phone, label: t.phone, value: CONTACT.phone, href: CONTACT.phoneHref },
+    { icon: Github, label: "GitHub", value: CONTACT.githubLabel, href: CONTACT.github },
   ];
 
   return (
-    <div className="min-h-screen pt-24 pb-20">
-      <SEO 
-        title="Contact - AOURAGH DHIAEDDINE"
-        description="Contactez-moi pour vos projets web. Email: dhiaeaouragh0@gmail.com | Tél: +213 555 233 492 | Disponible pour missions freelance et opportunités d'emploi."
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
-            Contactez-<span className="text-[#8b5cf6]">moi</span>
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Une question ? Un projet ? N'hésitez pas à me contacter. Je serai ravi d'échanger avec vous !
-          </p>
-        </motion.div>
+    <div className="pt-28 pb-24 sm:pt-36">
+      <SEO title={t.title} description={t.intro} />
+      <div className="mx-auto max-w-6xl px-5">
+        <PageHeader title={t.title} intro={t.intro} />
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="bg-gradient-to-br from-[#1f1f28] to-[#111118] p-8 md:p-10 rounded-2xl border border-[#27273a]"
-          >
-            <h2 className="text-3xl font-bold text-white mb-6">Envoyez-moi un message</h2>
-            
-            {status === "success" && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400"
-              >
-                Message envoyé avec succès ! Je vous répondrai bientôt.
-              </motion.div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-gray-300 mb-2">
-                  Nom complet
+        <div className="mt-14 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+          <Reveal>
+            <form onSubmit={onSubmit} className="rounded-2xl border border-white/10 bg-[#111118] p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-semibold text-white">{t.formTitle}</h2>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-zinc-300">{t.name}</span>
+                  <input name="name" required autoComplete="name" value={form.name} onChange={onChange} placeholder={t.namePh} className={inputClass} />
                 </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-[#0a0a0f] border border-[#27273a] rounded-lg text-white focus:border-[#8b5cf6] focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/20 transition-all"
-                  placeholder="Votre nom"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-gray-300 mb-2">
-                  Email
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-zinc-300">{t.email}</span>
+                  <input name="email" type="email" required autoComplete="email" value={form.email} onChange={onChange} placeholder={t.emailPh} className={inputClass} />
                 </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-[#0a0a0f] border border-[#27273a] rounded-lg text-white focus:border-[#8b5cf6] focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/20 transition-all"
-                  placeholder="votre@email.com"
-                />
               </div>
+              <label className="mt-5 block">
+                <span className="mb-2 block text-sm font-medium text-zinc-300">{t.subject}</span>
+                <input name="subject" required value={form.subject} onChange={onChange} placeholder={t.subjectPh} className={inputClass} />
+              </label>
+              <label className="mt-5 block">
+                <span className="mb-2 block text-sm font-medium text-zinc-300">{t.message}</span>
+                <textarea name="message" required rows={6} value={form.message} onChange={onChange} placeholder={t.messagePh} className={`${inputClass} resize-y`} />
+              </label>
 
-              <div>
-                <label htmlFor="subject" className="block text-gray-300 mb-2">
-                  Sujet
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-[#0a0a0f] border border-[#27273a] rounded-lg text-white focus:border-[#8b5cf6] focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/20 transition-all"
-                  placeholder="Sujet de votre message"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-gray-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 bg-[#0a0a0f] border border-[#27273a] rounded-lg text-white focus:border-[#8b5cf6] focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/20 transition-all resize-none"
-                  placeholder="Votre message..."
-                />
-              </div>
-
-              <motion.button
+              <button
                 type="submit"
                 disabled={status === "loading"}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full px-6 py-4 bg-gradient-to-r from-[#8b5cf6] to-[#6d28d9] text-white rounded-lg font-semibold flex items-center justify-center space-x-2 shadow-lg shadow-[#8b5cf6]/50 hover:shadow-[#8b5cf6]/70 transition-shadow disabled:opacity-70"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-violet-500/20 transition hover:bg-violet-400 disabled:opacity-60"
               >
-                <Send size={20} />
-                <span>
-                  {status === "loading" ? "Envoi en cours..." : "Envoyer le message"}
-                </span>
-              </motion.button>
+                <Send size={18} />
+                {status === "loading" ? t.sending : t.send}
+              </button>
+
+              <AnimatePresence>
+                {(status === "success" || status === "error") && (
+                  <motion.p
+                    role="status"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className={`mt-4 flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${
+                      status === "success" ? "bg-emerald-500/10 text-emerald-300" : "bg-red-500/10 text-red-300"
+                    }`}
+                  >
+                    {status === "success" ? <CheckCircle2 size={18} className="shrink-0" /> : <XCircle size={18} className="shrink-0" />}
+                    {status === "success" ? t.success : t.error}
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </form>
-          </motion.div>
+          </Reveal>
 
-          {/* Contact Info */}
           <div className="space-y-6">
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="bg-gradient-to-br from-[#1f1f28] to-[#111118] p-8 md:p-10 rounded-2xl border border-[#27273a]"
-            >
-              <h2 className="text-3xl font-bold text-white mb-6">Informations de contact</h2>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <motion.a
-                    key={info.label}
-                    href={info.href}
-                    target={info.href.startsWith("http") ? "_blank" : undefined}
-                    rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    whileHover={{ x: 5 }}
-                    className="flex items-center space-x-4 group cursor-pointer"
-                  >
-                    <div
-                      className="w-14 h-14 rounded-lg flex items-center justify-center"
-                      style={{ backgroundColor: `${info.color}20` }}
-                    >
-                      <info.icon size={24} style={{ color: info.color }} />
-                    </div>
-                    <div>
-                      <p className="text-sm text-gray-400">{info.label}</p>
-                      <p className="text-lg text-white group-hover:text-[#8b5cf6] transition-colors">
-                        {info.value}
-                      </p>
-                    </div>
-                  </motion.a>
-                ))}
+            <Reveal delay={0.1}>
+              <div className="rounded-2xl border border-white/10 bg-[#111118] p-6">
+                <h2 className="font-display text-lg font-semibold text-white">{t.direct}</h2>
+                <ul className="mt-4 space-y-1">
+                  {direct.map((d) => (
+                    <li key={d.label}>
+                      <a
+                        href={d.href}
+                        target={d.href.startsWith("http") ? "_blank" : undefined}
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-4 rounded-xl px-2 py-2.5 transition hover:bg-white/5"
+                      >
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-300">
+                          <d.icon size={18} />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-xs text-zinc-500">{d.label}</span>
+                          <span className="block truncate text-white" dir="ltr">{d.value}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                  <li className="flex items-center gap-4 px-2 py-2.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-300">
+                      <MapPin size={18} />
+                    </span>
+                    <span>
+                      <span className="block text-xs text-zinc-500">{t.location}</span>
+                      <span className="block text-white">{t.locationValue}</span>
+                    </span>
+                  </li>
+                </ul>
               </div>
-            </motion.div>
+            </Reveal>
 
-            {/* Availability */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="bg-gradient-to-br from-[#8b5cf6]/10 to-[#6d28d9]/10 p-8 rounded-2xl border border-[#8b5cf6]/30"
-            >
-              <h3 className="text-2xl font-bold text-white mb-4">Disponibilité</h3>
-              <p className="text-gray-300 mb-4">
-                Je suis actuellement <span className="text-[#8b5cf6] font-semibold">disponible</span> pour :
-              </p>
-              <ul className="space-y-2">
-                {[
-                  "Missions freelance",
-                  "Opportunités d'emploi",
-                  "Projets collaboratifs",
-                  "Consultations techniques",
-                ].map((item, index) => (
-                  <motion.li
-                    key={item}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                    className="flex items-center text-gray-300"
-                  >
-                    <span className="w-2 h-2 bg-[#8b5cf6] rounded-full mr-3"></span>
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* Response Time */}
-            {/* <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="bg-gradient-to-br from-[#1f1f28] to-[#111118] p-6 rounded-2xl border border-[#27273a] text-center"
-            >
-              <div className="text-4xl font-bold text-[#8b5cf6] mb-2">≈ 24h</div>
-              <p className="text-gray-300">Temps de réponse moyen</p>
-            </motion.div> */}
+            <Reveal delay={0.15}>
+              <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.04] p-6">
+                <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-white">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  {t.availabilityTitle}
+                </h2>
+                <ul className="mt-4 space-y-2 text-zinc-300">
+                  {t.availability.map((a) => (
+                    <li key={a} className="flex items-center gap-2.5">
+                      <CheckCircle2 size={16} className="text-emerald-400" /> {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

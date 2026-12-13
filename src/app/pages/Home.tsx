@@ -1,184 +1,212 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { ArrowRight, Code, Database, Globe } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bot, Code2, Server, ShoppingBag } from "lucide-react";
 import { SEO } from "../components/SEO";
-import { useMemo } from "react";
+import { BrowserFrame, Chip, Reveal, SectionTitle } from "../components/Kit";
+import { useLang } from "../i18n";
+import { CONTACT, PROJECTS, SHOPS } from "../content";
+
+const SERVICE_ICONS = [ShoppingBag, Code2, Server, Bot];
+const STACK = [
+  "React", "Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "MySQL",
+  "PostgreSQL", "Tailwind CSS", "Docker", "Nginx", "Linux", "Grafana", "discord.js",
+];
+const FEATURED = ["saas", "outerspace", "homeserver"];
 
 export default function Home() {
-  const width = typeof window !== "undefined" ? window.innerWidth : 1200;
-  const height = typeof window !== "undefined" ? window.innerHeight : 800;
-
-  const particles = useMemo(
-    () =>
-      [...Array(20)].map(() => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        duration: Math.random() * 10 + 20,
-      })),
-    []
-  );
+  const { c } = useLang();
+  const h = c.home;
 
   return (
-    <div className="min-h-screen bg-[#0b0b10] text-white">
-      <SEO
-        title="Aouragh Dhiaeddine | Développeur Full-Stack"
-        description="Développeur Full-Stack spécialisé en React, Node.js et systèmes distribués."
-      />
+    <>
+      <SEO />
 
-      {/* ================= HERO ================= */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#8b5cf6]/20 via-transparent to-[#6d28d9]/20" />
+      {/* Hero */}
+      <section className="relative overflow-hidden pt-28 pb-20 sm:pt-36">
+        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
 
-          {particles.map((p, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-[#8b5cf6]/30 rounded-full"
-              initial={{ x: p.x, y: p.y }}
-              animate={{ x: p.x * 0.9, y: p.y * 0.9 }}
-              transition={{
-                duration: p.duration,
-                repeat: Infinity,
-                repeatType: "reverse",
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="inline-block text-[#8b5cf6] mb-4 px-4 py-2 rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10">
-              Développeur Full-Stack
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.05fr_1fr]">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              {h.available}
             </span>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6">
-              <span>AOURAGH</span>
+            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-7xl">
+              Aouragh
               <br />
-              <span className="bg-gradient-to-r from-[#8b5cf6] to-[#6d28d9] bg-clip-text text-transparent">
-                DHIAEDDINE
+              <span className="bg-gradient-to-r from-violet-300 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+                Dhiaeddine
               </span>
             </h1>
+            <p className="mt-4 font-display text-xl font-medium text-zinc-300 sm:text-2xl">{h.role}</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-400">{h.intro}</p>
 
-            <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
-              Créateur d'expériences web modernes et performantes.
-              <br />
-              Spécialisé en React, Node.js et architectures distribuées.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link to="/projects">
-                <motion.button
-                  aria-label="Voir mes projets"
-                  whileHover={{ scale: 1.05, boxShadow: "0 0 30px #8b5cf6" }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-gradient-to-r from-[#8b5cf6] to-[#6d28d9] rounded-lg font-semibold flex items-center gap-2"
-                >
-                  Voir mes projets <ArrowRight size={20} />
-                </motion.button>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link
+                to="/projects"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-violet-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-violet-500/25 transition hover:bg-violet-400"
+              >
+                {h.ctaProjects}
+                <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
               </Link>
-
-              <Link to="/contact">
-                <motion.button
-                  aria-label="Me contacter"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 border-2 border-[#8b5cf6] text-[#8b5cf6] rounded-lg font-semibold hover:bg-[#8b5cf6]/10"
-                >
-                  Me contacter
-                </motion.button>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-3.5 font-semibold text-zinc-200 transition hover:border-violet-400 hover:text-white"
+              >
+                {h.ctaContact}
               </Link>
             </div>
           </motion.div>
 
-          {/* Scroll indicator */}
-          {/* <motion.div
-            className="absolute bottom-2 left-1/2 -translate-x-1/2"
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
+          {/* Real work, straight away */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="relative mx-auto w-full max-w-xl pb-10 lg:pb-16"
           >
-            <div className="w-6 h-10 border-2 border-[#8b5cf6] rounded-full flex justify-center">
-              <div className="w-1.5 h-1.5 bg-[#8b5cf6] rounded-full mt-2" />
-            </div>
-          </motion.div> */}
+            <a href={SHOPS[0].url} target="_blank" rel="noopener noreferrer" className="block transition hover:-translate-y-1">
+              <BrowserFrame src={SHOPS[0].image} alt={SHOPS[0].name} url={SHOPS[0].url} />
+            </a>
+            <a
+              href={SHOPS[1].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute -bottom-2 -start-4 w-1/2 transition hover:-translate-y-1 sm:-start-10"
+            >
+              <BrowserFrame src={SHOPS[1].image} alt={SHOPS[1].name} url={SHOPS[1].url} />
+            </a>
+            <a
+              href={SHOPS[2].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute -end-3 -bottom-8 hidden w-[42%] transition hover:-translate-y-1 sm:block"
+            >
+              <BrowserFrame src={SHOPS[2].image} alt={SHOPS[2].name} url={SHOPS[2].url} />
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Proof in numbers */}
+        <div className="relative mx-auto mt-16 max-w-6xl px-5">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
+            {h.stats.map((s) => (
+              <div key={s.label} className="bg-[#0d0d14] p-5 sm:p-6">
+                <dt className="font-display text-3xl font-bold text-white sm:text-4xl">{s.value}</dt>
+                <dd className="mt-1.5 text-sm leading-snug text-zinc-400">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* ================= FEATURES ================= */}
-      <section className="py-20 bg-[#111118]">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-            Expertise <span className="text-[#8b5cf6]">Full-Stack</span>
-          </h2>
+      {/* Featured work */}
+      <section className="py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionTitle title={h.featuredTitle} text={h.featuredText} />
+            <Link to="/projects" className="mb-10 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 hover:text-violet-200">
+              {c.common.allProjects} <ArrowRight size={16} />
+            </Link>
+          </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Code,
-                title: "Frontend Development",
-                desc: "React, Vite, Tailwind CSS – interfaces modernes",
-                color: "#8b5cf6",
-              },
-              {
-                icon: Database,
-                title: "Backend Development",
-                desc: "Node.js, Express – MongoDB, SQL ",
-                color: "#6d28d9",
-              },
-              {
-                icon: Globe,
-                title: "Infrastructure & DevOps",
-                desc: "Home server setup, DDNS, Nginx load balancing, automated MongoDB backups, Prometheus/Grafana monitoring",
-                color: "#5b21b6",
-              },
-            ].map((f, i) => (
-              <motion.div
-                key={f.title}
-                whileHover={{ y: -10 }}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
-                className="p-8 rounded-xl border border-[#27273a] bg-gradient-to-br from-[#1f1f28] to-[#111118]"
-              >
-                <div className="w-16 h-16 mb-6 flex items-center justify-center rounded-lg bg-[#8b5cf6]/20">
-                  <f.icon size={32} color={f.color} />
-                </div>
-                <h3 className="text-xl font-bold mb-3">{f.title}</h3>
-                <p className="text-gray-400">{f.desc}</p>
-              </motion.div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {FEATURED.map((id, i) => {
+              const meta = PROJECTS.find((p) => p.id === id)!;
+              const text = c.projects[id];
+              return (
+                <Reveal key={id} delay={i * 0.1}>
+                  <Link
+                    to={`/projects#${id}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111118] transition hover:-translate-y-1 hover:border-violet-400/40"
+                  >
+                    <div className="overflow-hidden">
+                      <img
+                        src={meta.image}
+                        alt={text.title}
+                        loading="lazy"
+                        className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-violet-300">{text.type}</span>
+                      <h3 className="mt-2 font-display text-xl font-semibold text-white">{text.title}</h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{text.summary}</p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {meta.stack.slice(0, 4).map((t) => (
+                          <Chip key={t}>{t}</Chip>
+                        ))}
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="border-y border-white/5 bg-[#0d0d14] py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionTitle title={h.servicesTitle} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {h.services.map((s, i) => {
+              const Icon = SERVICE_ICONS[i];
+              return (
+                <Reveal key={s.title} delay={i * 0.08}>
+                  <div className="h-full rounded-2xl border border-white/10 bg-[#111118] p-6">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-violet-500/15 text-violet-300">
+                      <Icon size={22} />
+                    </span>
+                    <h3 className="mt-5 font-display text-lg font-semibold text-white">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.text}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <h3 className="mt-16 text-sm font-semibold uppercase tracking-wider text-zinc-500">{h.stackTitle}</h3>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {STACK.map((t) => (
+              <Chip key={t}>{t}</Chip>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================= CTA ================= */}
-      <section className="py-20 relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#8b5cf6]/10 to-[#6d28d9]/10" />
-        <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Prêt à collaborer ?
-          </h2>
-          <p className="text-xl text-gray-300 mb-10">
-            Projet, mission ou simple discussion tech
-          </p>
-
-          <Link to="/contact">
-            <motion.button
-              whileHover={{ scale: 1.05, boxShadow: "0 0 30px #8b5cf6" }}
-              whileTap={{ scale: 0.95 }}
-              className="px-10 py-5 bg-gradient-to-r from-[#8b5cf6] to-[#6d28d9] rounded-lg font-semibold text-lg"
-            >
-              Démarrons un projet ensemble
-            </motion.button>
-          </Link>
-        </div>
+      {/* Call to action */}
+      <section className="py-24">
+        <Reveal className="mx-auto max-w-6xl px-5">
+          <div className="relative overflow-hidden rounded-3xl border border-violet-400/20 bg-gradient-to-br from-violet-600/25 via-[#13101f] to-[#0d0d14] px-6 py-14 text-center sm:px-12">
+            <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-violet-500/25 blur-[100px]" />
+            <h2 className="relative font-display text-3xl font-bold text-white sm:text-5xl">{h.ctaTitle}</h2>
+            <p className="relative mx-auto mt-4 max-w-xl text-lg text-zinc-300">{h.ctaText}</p>
+            <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-zinc-900 transition hover:bg-violet-100"
+              >
+                {h.ctaButton} <ArrowRight size={18} />
+              </Link>
+              <a
+                href={CONTACT.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3.5 font-semibold text-white transition hover:border-white/40"
+              >
+                WhatsApp <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </section>
-    </div>
+    </>
   );
 }
