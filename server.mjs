@@ -74,7 +74,13 @@ http
       if (!err && stat.isFile()) return send(req, res, file);
       // A missing file (has an extension) is a real 404; a page path gets the app.
       if (path.extname(pathname)) {
-        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
+        const headers = { "Content-Type": "text/plain; charset=utf-8" };
+        // Files of the old portfolio (before Dec 2026): a browser still showing
+        // its saved copy asks for them, so tell it to drop that copy.
+        if (/^\/images\/[^/]+\.png$/.test(pathname) || /^\/assets\/index-(B2DfAtkt\.js|Bf2j4eXp\.css)$/.test(pathname)) {
+          headers["Clear-Site-Data"] = '"cache"';
+        }
+        res.writeHead(404, headers).end("Not found");
         return;
       }
       send(req, res, path.join(ROOT, "index.html"));
