@@ -64,7 +64,13 @@ export const PROJECTS: ProjectMeta[] = [
     id: "homeserver",
     category: "infra",
     image: "/images/home-server.webp",
-    stack: ["Linux", "Docker", "Nginx", "PM2", "Prometheus", "Grafana", "MongoDB"],
+    stack: ["Linux", "Docker Compose", "Nginx Proxy Manager", "PM2", "ufw", "fail2ban", "MongoDB"],
+  },
+  {
+    id: "dashboard",
+    category: "infra",
+    image: "/images/server-dashboard.webp",
+    stack: ["Homepage", "Prometheus", "Grafana", "Loki", "Alloy", "blackbox_exporter", "cAdvisor", "Docker"],
   },
   {
     id: "streetwear",
@@ -209,14 +215,27 @@ const fr = {
       ],
     },
     homeserver: {
-      title: "Serveur maison et monitoring",
+      title: "Serveur maison et hébergement",
       type: "Infrastructure · DevOps",
       summary:
         "Le serveur Linux qui héberge tous mes projets : sites, API, bases de données, serveurs de jeu et bots, avec HTTPS, sauvegardes et supervision.",
       highlights: [
-        "Docker, PM2 et Nginx Proxy Manager, certificats HTTPS Let's Encrypt et DDNS.",
-        "Sauvegardes MongoDB automatisées et déploiements sans coupure.",
-        "Supervision avec Prometheus, Grafana et cAdvisor.",
+        "18 domaines derrière Nginx Proxy Manager, avec certificats HTTPS Let's Encrypt renouvelés automatiquement et DDNS.",
+        "Applications en conteneurs Docker Compose (front, API, PostgreSQL, Redis), chacune sur son réseau, et apps Node.js sous PM2.",
+        "Déploiements sans coupure avec retour automatique à la version précédente en cas d'erreur.",
+        "Sauvegardes MongoDB toutes les heures, pare-feu ufw et fail2ban.",
+      ],
+    },
+    dashboard: {
+      title: "Tableau de bord et supervision du serveur",
+      type: "Infrastructure · Monitoring",
+      summary:
+        "Un tableau de bord privé qui montre en un coup d'œil l'état de chaque site, conteneur et serveur de jeu, avec métriques, logs et alertes derrière.",
+      highlights: [
+        "Page d'accueil Homepage : statut en direct de chaque site, conteneur Docker et du serveur CS2, CPU, RAM, température.",
+        "Sondes HTTPS toutes les minutes sur chaque domaine (statut, temps de réponse, expiration des certificats SSL).",
+        "Logs centralisés avec Loki et Alloy (conteneurs, accès Nginx, journal systemd), dashboards Grafana.",
+        "Accès à l'API Docker en lecture seule via un proxy, et tableau de bord protégé par login.",
       ],
     },
     streetwear: {
@@ -511,14 +530,27 @@ const en: Content = {
       highlights: ["Matchmaking, competitive matches and player profiles.", "TypeScript and PostgreSQL back end connected to the game servers."],
     },
     homeserver: {
-      title: "Home server and monitoring",
+      title: "Home server and hosting",
       type: "Infrastructure · DevOps",
       summary:
         "The Linux server that hosts all my projects: websites, APIs, databases, game servers and bots, with HTTPS, backups and monitoring.",
       highlights: [
-        "Docker, PM2 and Nginx Proxy Manager, Let's Encrypt HTTPS certificates and DDNS.",
-        "Automated MongoDB backups and zero-downtime deployments.",
-        "Monitoring with Prometheus, Grafana and cAdvisor.",
+        "18 domains behind Nginx Proxy Manager, with auto-renewed Let's Encrypt HTTPS certificates and DDNS.",
+        "Apps in Docker Compose containers (front end, API, PostgreSQL, Redis), each on its own network, and Node.js apps under PM2.",
+        "Zero-downtime deploys that roll back to the previous version on error.",
+        "Hourly MongoDB backups, ufw firewall and fail2ban.",
+      ],
+    },
+    dashboard: {
+      title: "Server dashboard and monitoring",
+      type: "Infrastructure · Monitoring",
+      summary:
+        "A private dashboard that shows at a glance the state of every website, container and game server, with metrics, logs and alerts behind it.",
+      highlights: [
+        "Homepage start page: live status of every site, Docker container and the CS2 server, plus CPU, RAM and temperature.",
+        "HTTPS probes every minute on every domain (status, response time, SSL certificate expiry).",
+        "Centralised logs with Loki and Alloy (containers, Nginx access logs, systemd journal) and Grafana dashboards.",
+        "Read-only Docker API access through a proxy, and a login-protected dashboard.",
       ],
     },
     streetwear: {

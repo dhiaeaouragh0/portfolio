@@ -16,7 +16,7 @@ const STACK_GROUPS = [
   { id: "network", icon: Network },
 ];
 // Hero screenshots: the big one first, then the two small ones.
-const HERO = ["bella", "riha", "miska"].map((id) => SHOPS.find((s) => s.id === id)!);
+const HERO = ["riha", "miska", "bella"].map((id) => SHOPS.find((s) => s.id === id)!);
 const FEATURED = ["saas", "outerspace", "homeserver"];
 
 export default function Home() {
@@ -78,11 +78,6 @@ export default function Home() {
           >
             <a href={HERO[0].url} target="_blank" rel="noopener noreferrer" className="relative block transition hover:-translate-y-1">
               <BrowserFrame src={HERO[0].image} alt={HERO[0].name} url={HERO[0].url} eager />
-              {HERO[0].demo && (
-                <span className="absolute end-3 top-11 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur">
-                  {c.common.demo}
-                </span>
-              )}
             </a>
             <a
               href={HERO[1].url}
@@ -99,6 +94,11 @@ export default function Home() {
               className="absolute -end-3 -bottom-8 hidden w-[42%] transition hover:-translate-y-1 sm:block"
             >
               <BrowserFrame src={HERO[2].image} alt={HERO[2].name} url={HERO[2].url} eager />
+              {HERO[2].demo && (
+                <span className="absolute end-2 top-9 rounded-full border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                  {c.common.demo}
+                </span>
+              )}
             </a>
           </motion.div>
         </div>
