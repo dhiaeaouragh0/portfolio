@@ -51,7 +51,7 @@ export function SectionTitle({ title, text }: { title: string; text?: string }) 
 }
 
 // A screenshot inside a minimal browser window.
-export function BrowserFrame({ src, alt, url, className = "" }: { src: string; alt: string; url?: string; className?: string }) {
+export function BrowserFrame({ src, alt, url, className = "", eager = false }: { src: string; alt: string; url?: string; className?: string; eager?: boolean }) {
   return (
     <div className={`overflow-hidden rounded-xl border border-white/10 bg-[#16161f] shadow-2xl shadow-black/50 ${className}`}>
       <div className="flex items-center gap-1.5 border-b border-white/5 px-3 py-2">
@@ -60,7 +60,7 @@ export function BrowserFrame({ src, alt, url, className = "" }: { src: string; a
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         {url && <span className="ms-3 truncate text-[11px] text-zinc-500">{url.replace(/^https?:\/\//, "")}</span>}
       </div>
-      <img src={src} alt={alt} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} className="aspect-[16/10] w-full object-cover object-top" />
     </div>
   );
 }

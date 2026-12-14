@@ -1,16 +1,22 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight, Bot, Code2, Server, ShoppingBag } from "lucide-react";
+import { Activity, ArrowRight, ArrowUpRight, Bot, Code2, Network, Server, ShoppingBag, Wrench } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { BrowserFrame, Chip, Reveal, SectionTitle } from "../components/Kit";
 import { useLang } from "../i18n";
 import { CONTACT, PROJECTS, SHOPS } from "../content";
 
 const SERVICE_ICONS = [ShoppingBag, Code2, Server, Bot];
-const STACK = [
-  "React", "Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "MySQL",
-  "PostgreSQL", "Tailwind CSS", "Docker", "Nginx", "Linux", "Grafana", "discord.js",
+// Skill groups previewed on the home page (full list on /skills).
+const STACK_GROUPS = [
+  { id: "frontend", icon: Code2 },
+  { id: "backend", icon: Server },
+  { id: "devops", icon: Wrench },
+  { id: "security", icon: Activity },
+  { id: "network", icon: Network },
 ];
+// Hero screenshots: the big one first, then the two small ones.
+const HERO = ["bella", "riha", "miska"].map((id) => SHOPS.find((s) => s.id === id)!);
 const FEATURED = ["saas", "outerspace", "homeserver"];
 
 export default function Home() {
@@ -70,24 +76,29 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.15 }}
             className="relative mx-auto w-full max-w-xl pb-10 lg:pb-16"
           >
-            <a href={SHOPS[0].url} target="_blank" rel="noopener noreferrer" className="block transition hover:-translate-y-1">
-              <BrowserFrame src={SHOPS[0].image} alt={SHOPS[0].name} url={SHOPS[0].url} />
+            <a href={HERO[0].url} target="_blank" rel="noopener noreferrer" className="relative block transition hover:-translate-y-1">
+              <BrowserFrame src={HERO[0].image} alt={HERO[0].name} url={HERO[0].url} eager />
+              {HERO[0].demo && (
+                <span className="absolute end-3 top-11 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                  {c.common.demo}
+                </span>
+              )}
             </a>
             <a
-              href={SHOPS[1].url}
+              href={HERO[1].url}
               target="_blank"
               rel="noopener noreferrer"
               className="absolute -bottom-2 -start-4 w-1/2 transition hover:-translate-y-1 sm:-start-10"
             >
-              <BrowserFrame src={SHOPS[1].image} alt={SHOPS[1].name} url={SHOPS[1].url} />
+              <BrowserFrame src={HERO[1].image} alt={HERO[1].name} url={HERO[1].url} eager />
             </a>
             <a
-              href={SHOPS[2].url}
+              href={HERO[2].url}
               target="_blank"
               rel="noopener noreferrer"
               className="absolute -end-3 -bottom-8 hidden w-[42%] transition hover:-translate-y-1 sm:block"
             >
-              <BrowserFrame src={SHOPS[2].image} alt={SHOPS[2].name} url={SHOPS[2].url} />
+              <BrowserFrame src={HERO[2].image} alt={HERO[2].name} url={HERO[2].url} eager />
             </a>
           </motion.div>
         </div>
@@ -172,11 +183,34 @@ export default function Home() {
             })}
           </div>
 
-          <h3 className="mt-16 text-sm font-semibold uppercase tracking-wider text-zinc-500">{h.stackTitle}</h3>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {STACK.map((t) => (
-              <Chip key={t}>{t}</Chip>
-            ))}
+          <div className="mt-20 flex flex-wrap items-end justify-between gap-4">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{h.stackTitle}</h3>
+            <Link to="/skills" className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 hover:text-violet-200">
+              {h.allSkills} <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {STACK_GROUPS.map(({ id, icon: Icon }, i) => {
+              const g = c.skillsPage.groups.find((x) => x.id === id)!;
+              return (
+                <Reveal key={id} delay={i * 0.06}>
+                  <div className="h-full rounded-2xl border border-white/10 bg-[#111118] p-5">
+                    <div className="flex items-center gap-2.5">
+                      <Icon size={18} className="shrink-0 text-violet-300" />
+                      <h4 className="font-display text-sm font-semibold leading-tight text-white">{g.title}</h4>
+                    </div>
+                    <ul className="mt-4 space-y-1.5 text-sm text-zinc-400">
+                      {g.items.slice(0, 6).map((t) => (
+                        <li key={t} className="flex gap-2">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-400/70" />
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

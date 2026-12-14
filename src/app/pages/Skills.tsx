@@ -1,4 +1,4 @@
-import { Code2, Cpu, Database, Server, Smartphone, Wrench } from "lucide-react";
+import { Activity, Code2, Cpu, Database, Network, Plug, Server, Smartphone, Wrench } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { Chip, PageHeader, Reveal, SectionTitle } from "../components/Kit";
 import { useLang } from "../i18n";
@@ -7,7 +7,10 @@ const ICONS: Record<string, typeof Code2> = {
   frontend: Code2,
   backend: Server,
   data: Database,
+  integrations: Plug,
   devops: Wrench,
+  security: Activity,
+  network: Network,
   mobile: Smartphone,
   hardware: Cpu,
 };
