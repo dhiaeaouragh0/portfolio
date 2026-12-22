@@ -83,7 +83,6 @@ export const PROJECTS: ProjectMeta[] = [
     id: "gaming",
     category: "ecommerce",
     image: "/images/ecom2.webp",
-    github: "https://github.com/dhiaeaouragh0/dhiae-zone-admin",
     stack: ["React", "Vite", "Node.js", "MongoDB", "Tailwind CSS"],
   },
   {
