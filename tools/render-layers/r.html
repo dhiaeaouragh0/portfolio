@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Archivo;src:url(/src/styles/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/","gsap":"/node_modules/gsap/index.js"}}</script>
+<script type=module>
+// Still pictures of the same models as the live 3D. Serve the project root on 4996, then: node tools/render-layers/r.cjs
+import {T,RoomEnvironment,load,M,alu,still,screen,board,server} from '/src/app/three-store.js';
+await document.fonts.load('800 50px Archivo');
+const W=10,D=6.45,g=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});document.body.append(g.domElement);
+g.toneMapping=T.NeutralToneMapping;g.shadowMap.enabled=true;g.shadowMap.type=T.PCFSoftShadowMap;
+const env=new T.PMREMGenerator(g).fromScene(new RoomEnvironment(),.03).texture;
+window.shot=async(k,photo)=>{
+ const s=new T.Scene();s.environment=env;s.environmentIntensity=k=='server'?.75:.62;
+ const l=new T.DirectionalLight('#fff',2.6);l.position.set(-5,12,2.5);l.castShadow=true;l.shadow.mapSize.set(4096,4096);Object.assign(l.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});l.shadow.radius=5;l.shadow.bias=-.0004;l.shadow.normalBias=.02;s.add(l);
+ s.add(k=='shop'?still(screen,await load('riha.png'),M('#c69a4c',.3,.95)):k=='dash'?still(screen,await load('dash.png'),alu):still(k=='board'?board:server));
+ let c;if(photo){g.setPixelRatio(1);g.setSize(2400,1500);c=new T.PerspectiveCamera(20.5,1.6,.1,100);c.position.set(-11.5,13.5,18.5);c.lookAt(.1,.25,.25);s.background=new T.Color('#1d1f23');const f=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({opacity:.42}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f)}
+ else{g.setPixelRatio(1);g.setSize(2400,1720);const w=6.25,h=w*1720/2400;c=new T.OrthographicCamera(-w,w,h,-h,.1,100);const a=38*Math.PI/180,e=34*Math.PI/180,R=30;c.position.set(-Math.sin(a)*Math.cos(e)*R,Math.sin(e)*R+.5,Math.cos(a)*Math.cos(e)*R);c.lookAt(0,.5,0)}
+ g.setClearColor(0,0);g.render(s,c);return g.domElement.toDataURL('image/png')};
+window.ready=1</script>

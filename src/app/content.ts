@@ -63,7 +63,7 @@ export const PROJECTS: ProjectMeta[] = [
   {
     id: "homeserver",
     category: "infra",
-    image: "/images/home-server.webp",
+    image: "/images/server-3d.webp",
     stack: ["Linux", "Docker Compose", "Nginx Proxy Manager", "PM2", "ufw", "fail2ban", "MongoDB"],
   },
   {
@@ -120,44 +120,49 @@ const fr = {
     copied: "Copié",
   },
   home: {
-    available: "Disponible pour des missions et un emploi",
-    role: "Développeur Full-Stack",
-    intro:
-      "Je conçois, développe et héberge des applications web complètes, du serveur à l'interface. Ma plateforme e-commerce fait tourner de vraies boutiques en Algérie.",
-    ctaProjects: "Voir mes projets",
-    ctaContact: "Discutons de votre projet",
-    stats: [
-      { value: "1", label: "plateforme e-commerce SaaS, conçue de A à Z" },
-      { value: "3", label: "boutiques en production sur cette plateforme" },
-      { value: "100 %", label: "de mes projets hébergés sur mon propre serveur" },
-      { value: "M2", label: "Réseaux et Systèmes Distribués, USTHB" },
+    title: ["Avant, je montais des PC.", "Maintenant, je monte des sites."],
+    intro: "Développeur full-stack à Alger. Je monte tout, de la vitrine au serveur, et je suis disponible en freelance ou en emploi.",
+    ctaQuote: "Composer mon devis",
+    rows: {
+      saas: ["Carte mère", "Plateforme e-commerce", "Une API et un tableau de bord pour plusieurs boutiques, chacune avec son domaine et son équipe."],
+      riha: ["Boutique", "Riha", "Une parfumerie. Un quiz de 7 questions recommande le bon parfum."],
+      miska: ["Boutique", "Miska", "Une boutique de mode femme, payée à la livraison."],
+      miel: ["Boutique", "Miel d'Or", "Du miel, sur la même plateforme et dans une tout autre ambiance."],
+      outerspace: ["Jeu", "OUTER.SPACE", "Un serveur Counter-Strike 2, son site et le bot Discord qui vend les abonnements VIP."],
+      outer5: ["Jeu", "OUTER5", "Des matchs CS2 en 5 contre 5 sur des serveurs algériens, pour un ping local."],
+      homeserver: ["Boîtier", "Mon serveur", "La machine qui héberge tout ça. Je l'ai installée et je la surveille moi-même."],
+      cowcar: ["Mobile", "CowCar", "Une application Android pour l'élevage. Chaque animal a son code QR."],
+    } as Record<string, string[]>,
+    status: { live: "En ligne", offline: "Hors ligne", done: "Terminé" },
+    details: "Voir le détail",
+    openTitle: "Ouvrez une boutique, voilà ce qu'il y a dedans",
+    turn: "Faites-la tourner, touchez une pièce.",
+    openText: "Comme dans un PC, chaque pièce compte. Je monte les quatre.",
+    layers: [
+      { name: "La vitrine", text: "Ce que voit le client : catalogue, commande, paiement à la livraison. En React." },
+      { name: "Le tableau de bord", text: "Produits, stocks, commandes et équipe, au même endroit. Les chiffres montrés sont inventés." },
+      { name: "L'API et la base", text: "Commandes, anti-fraude et alertes Telegram. En Node.js et MongoDB." },
+      { name: "Le serveur", text: "Linux, Docker, HTTPS et une sauvegarde toutes les heures." },
     ],
-    featuredTitle: "Projets phares",
-    featuredText: "Des projets en ligne, utilisés par de vrais clients et de vrais joueurs.",
-    servicesTitle: "Ce que je peux faire pour vous",
-    services: [
-      {
-        title: "Boutique en ligne clé en main",
-        text: "Paiement à la livraison, livraison par wilaya, confirmation des commandes, anti-fraude, pixels Meta et TikTok.",
-      },
-      {
-        title: "Application web sur mesure",
-        text: "Tableaux de bord, outils internes, API et espaces clients, en React et Node.js.",
-      },
-      {
-        title: "Hébergement et DevOps",
-        text: "Mise en ligne, nom de domaine, HTTPS, sauvegardes automatiques et monitoring.",
-      },
-      {
-        title: "Bots et automatisation",
-        text: "Bots Discord et Telegram, alertes, ventes et tâches répétitives automatisées.",
-      },
+    quoteTitle: "Composez votre devis",
+    quoteText: "Cochez ce qu'il vous faut. Je vous réponds avec un prix et un délai.",
+    parts: [
+      { name: "Boutique en ligne", text: "Commande sans compte, paiement à la livraison, livraison par wilaya." },
+      { name: "Application sur mesure", text: "Tableau de bord, outil interne, API ou espace client." },
+      { name: "Hébergement", text: "Mise en ligne, nom de domaine, HTTPS, sauvegardes et surveillance." },
+      { name: "Bot ou automatisation", text: "Discord, Telegram, alertes et tâches répétitives." },
     ],
-    stackTitle: "Mon stack au quotidien",
-    allSkills: "Toutes mes compétences",
-    ctaTitle: "Un projet en tête ?",
-    ctaText: "Boutique, application ou serveur : parlons-en. Je réponds rapidement, par e-mail ou WhatsApp.",
-    ctaButton: "Démarrons un projet",
+    ticket: "Votre devis",
+    empty: "Rien pour l'instant. Cochez une pièce.",
+    price: "Prix",
+    priceValue: "On en parle",
+    sendWa: "Envoyer sur WhatsApp",
+    sendMail: "Plutôt par e-mail",
+    waHello: "Bonjour, je voudrais un devis pour :",
+    storyTitle: "Du tournevis au terminal",
+    storyMore: "Mon parcours complet",
+    skillsMore: "Toutes mes compétences",
+    endTitle: "On monte le vôtre ?",
   },
   projectsPage: {
     title: "Projets",
@@ -169,8 +174,8 @@ const fr = {
   },
   projects: {
     saas: {
-      title: "Plateforme e-commerce SaaS",
-      type: "Produit principal · SaaS",
+      title: "Plateforme e-\u2060commerce SaaS",
+      type: "Produit principal, SaaS",
       summary:
         "Ma propre plateforme pour lancer des boutiques en ligne en Algérie. Une seule API et un seul tableau de bord servent plusieurs boutiques, chacune avec son domaine, son design et son équipe.",
       highlights: [
@@ -183,7 +188,7 @@ const fr = {
     },
     riha: {
       title: "Riha, boutique de parfums",
-      type: "E-commerce · Français et arabe",
+      type: "E-commerce, Français et arabe",
       summary:
         "Une parfumerie en ligne construite sur ma plateforme, avec un quiz qui recommande le parfum idéal en 7 questions.",
       highlights: [
@@ -194,7 +199,7 @@ const fr = {
     },
     outerspace: {
       title: "OUTER.SPACE, serveur CS2",
-      type: "Gaming · Communauté",
+      type: "Gaming, Communauté",
       summary:
         "Un serveur Counter-Strike 2 algérien et tout ce qui l'entoure : le site web, le système VIP et le bot Discord qui vend et gère les abonnements.",
       highlights: [
@@ -205,7 +210,7 @@ const fr = {
     },
     outer5: {
       title: "OUTER5",
-      type: "Gaming · Plateforme compétitive",
+      type: "Gaming, Plateforme compétitive",
       summary:
         "Une plateforme compétitive inspirée de Faceit : des matchs CS2 en 5v5 sur des serveurs algériens, pour jouer avec un ping local.",
       highlights: [
@@ -215,7 +220,7 @@ const fr = {
     },
     homeserver: {
       title: "Serveur maison et hébergement",
-      type: "Infrastructure · DevOps",
+      type: "Infrastructure, DevOps",
       summary:
         "Le serveur Linux qui héberge tous mes projets : sites, API, bases de données, serveurs de jeu et bots, avec HTTPS, sauvegardes et supervision.",
       highlights: [
@@ -227,7 +232,7 @@ const fr = {
     },
     dashboard: {
       title: "Tableau de bord et supervision du serveur",
-      type: "Infrastructure · Monitoring",
+      type: "Infrastructure, Monitoring",
       summary:
         "Un tableau de bord privé qui montre en un coup d'œil l'état de chaque site, conteneur et serveur de jeu, avec métriques, logs et alertes derrière.",
       highlights: [
@@ -240,7 +245,7 @@ const fr = {
     streetwear: {
       title: "Boutique streetwear",
       type: "E-commerce",
-      summary: "Une boutique de vêtements et d'accessoires streetwear : catalogue, fiches produits et panier, sur une interface moderne et responsive.",
+      summary: "Une boutique de vêtements et d'accessoires streetwear : catalogue, fiches produits et panier.",
       highlights: [],
     },
     gaming: {
@@ -250,7 +255,7 @@ const fr = {
       highlights: [],
     },
     ecom: {
-      title: "Site e-commerce",
+      title: "Site e-\u2060commerce",
       type: "E-commerce",
       summary: "Un site e-commerce classique en React, Node.js et MongoDB.",
       highlights: [],
@@ -287,7 +292,7 @@ const fr = {
       },
       {
         id: "integrations",
-        title: "E-commerce et intégrations",
+        title: "E-\u2060commerce et intégrations",
         items: ["Paiement à la livraison", "Livraison par wilaya", "API Conversions Meta", "TikTok Events API", "Notifications Telegram", "Cloudinary", "EmailJS"],
         usedIn: "Plateforme SaaS et ses boutiques, ce portfolio",
       },
@@ -353,7 +358,7 @@ const fr = {
       },
       {
         period: "Aujourd'hui",
-        title: "Développeur de ma plateforme e-commerce SaaS",
+        title: "Développeur de ma plateforme e-\u2060commerce SaaS",
         place: "Projet personnel et clients",
         text: "Conception, développement, hébergement et suivi de boutiques en ligne pour des commerçants algériens.",
         current: true,
@@ -399,7 +404,8 @@ const fr = {
     send: "Envoyer le message",
     sending: "Envoi…",
     success: "Merci, votre message est bien parti. Je vous réponds très vite.",
-    error: "Le message n'est pas parti. Réessayez, ou écrivez-moi directement par e-mail ou WhatsApp.",
+    error: "Le message n'est pas parti. Votre texte est prêt pour WhatsApp, il reste à l'envoyer.",
+    errorWa: "L'envoyer sur WhatsApp",
     direct: "Me joindre directement",
     whatsapp: "WhatsApp",
     phone: "Téléphone",
@@ -440,44 +446,49 @@ const en: Content = {
     copied: "Copied",
   },
   home: {
-    available: "Available for freelance work and jobs",
-    role: "Full-Stack Developer",
-    intro:
-      "I design, build and host complete web applications, from the server to the interface. My e-commerce platform runs real online stores in Algeria.",
-    ctaProjects: "See my work",
-    ctaContact: "Let's talk about your project",
-    stats: [
-      { value: "1", label: "e-commerce SaaS platform, built from scratch" },
-      { value: "3", label: "live online stores running on it" },
-      { value: "100%", label: "of my projects hosted on my own server" },
-      { value: "MSc", label: "Networks and Distributed Systems, USTHB" },
+    title: ["I used to build PCs.", "Now I build websites."],
+    intro: "Full-stack developer in Algiers. I build all of it, from the storefront to the server, and I'm open to freelance work and jobs.",
+    ctaQuote: "Build my quote",
+    rows: {
+      saas: ["Motherboard", "E-commerce platform", "One API and one dashboard for several stores, each with its own domain and team."],
+      riha: ["Store", "Riha", "A perfume shop. A 7-question quiz recommends the right fragrance."],
+      miska: ["Store", "Miska", "A women's fashion store, paid on delivery."],
+      miel: ["Store", "Miel d'Or", "Honey, on the same platform with a completely different mood."],
+      outerspace: ["Game", "OUTER.SPACE", "A Counter-Strike 2 server, its website and the Discord bot that sells VIP subscriptions."],
+      outer5: ["Game", "OUTER5", "5v5 CS2 matches on Algerian servers, for a local ping."],
+      homeserver: ["Case", "My server", "The machine that hosts all of this. I set it up and watch over it myself."],
+      cowcar: ["Mobile", "CowCar", "An Android app for cattle farms. Every animal has its own QR code."],
+    },
+    status: { live: "Live", offline: "Offline", done: "Finished" },
+    details: "See the details",
+    openTitle: "Open up an online store, here's what's inside",
+    turn: "Turn it around, tap a part.",
+    openText: "Like in a PC, every part matters. I build all four.",
+    layers: [
+      { name: "The storefront", text: "What the customer sees: catalogue, checkout, cash on delivery. In React." },
+      { name: "The dashboard", text: "Products, stock, orders and team, in one place. The figures shown are made up." },
+      { name: "The API and database", text: "Orders, fraud checks and Telegram alerts. In Node.js and MongoDB." },
+      { name: "The server", text: "Linux, Docker, HTTPS and a backup every hour." },
     ],
-    featuredTitle: "Featured work",
-    featuredText: "Live projects, used by real customers and real players.",
-    servicesTitle: "What I can do for you",
-    services: [
-      {
-        title: "Turnkey online store",
-        text: "Cash on delivery, shipping rates per province, order confirmation, fraud checks, Meta and TikTok pixels.",
-      },
-      {
-        title: "Custom web application",
-        text: "Dashboards, internal tools, APIs and customer portals, built with React and Node.js.",
-      },
-      {
-        title: "Hosting and DevOps",
-        text: "Deployment, domain names, HTTPS, automatic backups and monitoring.",
-      },
-      {
-        title: "Bots and automation",
-        text: "Discord and Telegram bots, alerts, sales tracking and repetitive tasks, automated.",
-      },
+    quoteTitle: "Build your quote",
+    quoteText: "Tick what you need. I'll reply with a price and a timeline.",
+    parts: [
+      { name: "Online store", text: "Checkout without an account, cash on delivery, shipping rates per province." },
+      { name: "Custom application", text: "Dashboard, internal tool, API or customer portal." },
+      { name: "Hosting", text: "Launch, domain name, HTTPS, backups and monitoring." },
+      { name: "Bot or automation", text: "Discord, Telegram, alerts and repetitive tasks." },
     ],
-    stackTitle: "My everyday stack",
-    allSkills: "All my skills",
-    ctaTitle: "Have a project in mind?",
-    ctaText: "A store, an app or a server: let's talk. I reply quickly, by email or WhatsApp.",
-    ctaButton: "Start a project",
+    ticket: "Your quote",
+    empty: "Nothing yet. Tick a part.",
+    price: "Price",
+    priceValue: "Let's talk",
+    sendWa: "Send on WhatsApp",
+    sendMail: "By email instead",
+    waHello: "Hello, I'd like a quote for:",
+    storyTitle: "From screwdriver to terminal",
+    storyMore: "My full background",
+    skillsMore: "All my skills",
+    endTitle: "Shall we build yours?",
   },
   projectsPage: {
     title: "Projects",
@@ -488,8 +499,8 @@ const en: Content = {
   },
   projects: {
     saas: {
-      title: "E-commerce SaaS platform",
-      type: "Main product · SaaS",
+      title: "E-\u2060commerce SaaS platform",
+      type: "Main product, SaaS",
       summary:
         "My own platform for launching online stores in Algeria. One API and one dashboard serve several stores, each with its own domain, design and team.",
       highlights: [
@@ -502,7 +513,7 @@ const en: Content = {
     },
     riha: {
       title: "Riha, perfume store",
-      type: "E-commerce · French and Arabic",
+      type: "E-commerce, French and Arabic",
       summary: "An online perfume shop built on my platform, with a quiz that recommends the right fragrance in 7 questions.",
       highlights: [
         "Fragrance quiz: a match score based on scent family, notes, occasion and budget.",
@@ -512,7 +523,7 @@ const en: Content = {
     },
     outerspace: {
       title: "OUTER.SPACE, CS2 server",
-      type: "Gaming · Community",
+      type: "Gaming, Community",
       summary:
         "An Algerian Counter-Strike 2 server and everything around it: the website, the VIP system and the Discord bot that sells and manages subscriptions.",
       highlights: [
@@ -523,14 +534,14 @@ const en: Content = {
     },
     outer5: {
       title: "OUTER5",
-      type: "Gaming · Competitive platform",
+      type: "Gaming, Competitive platform",
       summary:
         "A competitive platform inspired by Faceit: 5v5 CS2 matches on Algerian servers, so players get a local ping.",
       highlights: ["Matchmaking, competitive matches and player profiles.", "TypeScript and PostgreSQL back end connected to the game servers."],
     },
     homeserver: {
       title: "Home server and hosting",
-      type: "Infrastructure · DevOps",
+      type: "Infrastructure, DevOps",
       summary:
         "The Linux server that hosts all my projects: websites, APIs, databases, game servers and bots, with HTTPS, backups and monitoring.",
       highlights: [
@@ -542,7 +553,7 @@ const en: Content = {
     },
     dashboard: {
       title: "Server dashboard and monitoring",
-      type: "Infrastructure · Monitoring",
+      type: "Infrastructure, Monitoring",
       summary:
         "A private dashboard that shows at a glance the state of every website, container and game server, with metrics, logs and alerts behind it.",
       highlights: [
@@ -555,7 +566,7 @@ const en: Content = {
     streetwear: {
       title: "Streetwear store",
       type: "E-commerce",
-      summary: "An online store for streetwear clothing and accessories: catalogue, product pages and cart, with a modern responsive interface.",
+      summary: "An online store for streetwear clothing and accessories: catalogue, product pages and cart.",
       highlights: [],
     },
     gaming: {
@@ -565,7 +576,7 @@ const en: Content = {
       highlights: [],
     },
     ecom: {
-      title: "E-commerce website",
+      title: "E-\u2060commerce website",
       type: "E-commerce",
       summary: "A classic e-commerce website built with React, Node.js and MongoDB.",
       highlights: [],
@@ -602,7 +613,7 @@ const en: Content = {
       },
       {
         id: "integrations",
-        title: "E-commerce and integrations",
+        title: "E-\u2060commerce and integrations",
         items: ["Cash on delivery", "Delivery by wilaya", "Meta Conversions API", "TikTok Events API", "Telegram notifications", "Cloudinary", "EmailJS"],
         usedIn: "The SaaS platform and its shops, this portfolio",
       },
@@ -668,7 +679,7 @@ const en: Content = {
       },
       {
         period: "Today",
-        title: "Developer of my e-commerce SaaS platform",
+        title: "Developer of my e-\u2060commerce SaaS platform",
         place: "Own product and clients",
         text: "Designing, building, hosting and supporting online stores for Algerian merchants.",
         current: true,
@@ -714,7 +725,8 @@ const en: Content = {
     send: "Send message",
     sending: "Sending…",
     success: "Thanks, your message is on its way. I'll get back to you soon.",
-    error: "The message didn't go through. Try again, or reach me directly by email or WhatsApp.",
+    error: "The message didn't go through. Your text is ready for WhatsApp, you just have to send it.",
+    errorWa: "Send it on WhatsApp",
     direct: "Reach me directly",
     whatsapp: "WhatsApp",
     phone: "Phone",

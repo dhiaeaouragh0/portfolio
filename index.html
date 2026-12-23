@@ -1,20 +1,25 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aouragh Dhiaeddine | Développeur Full-Stack (React, Node.js)</title>
     <meta name="description" content="Développeur Full-Stack à Alger : boutiques en ligne, applications web sur mesure, hébergement et DevOps. Créateur d'une plateforme e-commerce SaaS." />
     <meta name="author" content="Aouragh Dhiaeddine" />
-    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/src/styles/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // the home page's first picture, fetched before the app starts
+      if (location.pathname === "/") document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", href: "/images/shop-riha.webp", fetchPriority: "high" }));
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://portfolio.dhiae.space/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://portfolio.dhiae.space/" />
     <meta property="og:title" content="Aouragh Dhiaeddine | Développeur Full-Stack" />
-    <meta property="og:description" content="Boutiques en ligne, applications web sur mesure, hébergement et DevOps. React, Node.js, MongoDB." />
-    <meta property="og:image" content="https://portfolio.dhiae.space/og.png" />
+    <meta property="og:description" content="Avant, je montais des PC. Maintenant, je monte des sites, de la vitrine au serveur." />
+    <meta property="og:image" content="https://portfolio.dhiae.space/og.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />

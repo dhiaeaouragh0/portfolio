@@ -1,246 +1,284 @@
-import { motion } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { Activity, ArrowRight, ArrowUpRight, Bot, Code2, Network, Server, ShoppingBag, Wrench } from "lucide-react";
 import { SEO } from "../components/SEO";
-import { BrowserFrame, Chip, Reveal, SectionTitle } from "../components/Kit";
 import { useLang } from "../i18n";
-import { CONTACT, PROJECTS, SHOPS } from "../content";
+import { CONTACT } from "../content";
+import { gsap, ScrollTrigger, SplitText, MOTION, assemble } from "../motion";
 
-const SERVICE_ICONS = [ShoppingBag, Code2, Server, Bot];
-// Skill groups previewed on the home page (full list on /skills).
-const STACK_GROUPS = [
-  { id: "frontend", icon: Code2 },
-  { id: "backend", icon: Server },
-  { id: "devops", icon: Wrench },
-  { id: "security", icon: Activity },
-  { id: "network", icon: Network },
+type Row = { id: string; image: string; status: "live" | "offline" | "done"; url?: string; detail: string };
+
+const ROWS: Row[] = [
+  { id: "saas", image: "/images/saas-shops.webp", status: "live", detail: "saas" },
+  { id: "riha", image: "/images/shop-riha.webp", status: "live", url: "https://riha.dhiae.space", detail: "riha" },
+  { id: "miska", image: "/images/shop-miska.webp", status: "live", url: "https://miska.website", detail: "saas" },
+  { id: "miel", image: "/images/shop-miel.webp", status: "live", url: "https://miel.dhiae.space/fr", detail: "saas" },
+  { id: "outerspace", image: "/images/shop-skins.webp", status: "live", url: "https://skins.dhiae.space", detail: "outerspace" },
+  { id: "outer5", image: "/images/outer5.webp", status: "offline", detail: "outer5" },
+  { id: "homeserver", image: "/images/server-3d.webp", status: "live", detail: "homeserver" },
+  { id: "cowcar", image: "/images/cowcar.webp", status: "done", detail: "cowcar" },
 ];
-// Hero screenshots: the big one first, then the two small ones.
-const HERO = ["riha", "miska", "bella"].map((id) => SHOPS.find((s) => s.id === id)!);
-const FEATURED = ["saas", "outerspace", "homeserver"];
 
-export default function Home() {
+function useWide() {
+  const query = "(min-width:861px)";
+  const [wide, setWide] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const m = matchMedia(query);
+    const on = () => setWide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
+function View({ row, before }: { row: Row; before?: Row }) {
   const { c } = useLang();
-  const h = c.home;
+  const [, name, text] = c.home.rows[row.id];
+  return (
+    <div className="view">
+      <div className="pic">
+        {before && before.id !== row.id && <img src={before.image} alt="" />}
+        <img key={row.id} src={row.image} alt={name} width={1200} height={750} />
+      </div>
+      <div className="tag" key={row.id}>
+        <b>{name}</b>
+        {text}
+        <div>
+          {row.url && <a className="lk" href={row.url} target="_blank" rel="noopener noreferrer">{c.common.viewSite}</a>}
+          <Link className="lk" to={`/projects#${row.detail}`}>{c.home.details}</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// The project list reads like a computer shop's quote. Wide screens show the
+// picked line's picture beside the list, phones open it under the line.
+function Lines() {
+  const { c } = useLang();
+  const wide = useWide();
+  const [[now, before], pick] = useState<[number, number | undefined]>([1, undefined]);
+  const choose = (i: number) => pick(([cur]) => (cur === i ? [cur, undefined] : [i, cur]));
+
+  // Pictures of the other lines are fetched once the page is idle, so a hover never waits.
+  useEffect(() => {
+    if (!wide) return;
+    const t = setTimeout(() => ROWS.forEach((r) => (new Image().src = r.image)), 1500);
+    return () => clearTimeout(t);
+  }, [wide]);
 
   return (
-    <>
-      <SEO />
-
-      {/* Hero */}
-      <section className="relative overflow-hidden pt-28 pb-20 sm:pt-36">
-        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
-
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.05fr_1fr]">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              {h.available}
-            </span>
-
-            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight text-white sm:text-7xl">
-              Aouragh
-              <br />
-              <span className="bg-gradient-to-r from-violet-300 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
-                Dhiaeddine
-              </span>
-            </h1>
-            <p className="mt-4 font-display text-xl font-medium text-zinc-300 sm:text-2xl">{h.role}</p>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-400">{h.intro}</p>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/projects"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-violet-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-violet-500/25 transition hover:bg-violet-400"
+    <div className="cols">
+      <ol className="rows">
+        {ROWS.map((r, i) => {
+          const [part, name] = c.home.rows[r.id];
+          return (
+            <li className="row" key={r.id}>
+              <button
+                type="button"
+                aria-expanded={now === i}
+                onClick={() => (wide || now !== i ? choose(i) : pick([-1, undefined]))}
+                onPointerEnter={(e) => wide && e.pointerType === "mouse" && choose(i)}
+                onFocus={(e) => wide && e.target.matches(":focus-visible") && choose(i)}
               >
-                {h.ctaProjects}
-                <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-3.5 font-semibold text-zinc-200 transition hover:border-violet-400 hover:text-white"
-              >
-                {h.ctaContact}
-              </Link>
-            </div>
-          </motion.div>
+                <span>{part}</span>
+                <strong>{name}</strong>
+                <em>{c.home.status[r.status]}</em>
+              </button>
+              {!wide && now === i && <View row={r} />}
+            </li>
+          );
+        })}
+      </ol>
+      {wide && <View row={ROWS[Math.max(now, 0)]} before={before === undefined ? undefined : ROWS[before]} />}
+    </div>
+  );
+}
 
-          {/* Real work, straight away */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative mx-auto w-full max-w-xl pb-10 lg:pb-16"
-          >
-            <a href={HERO[0].url} target="_blank" rel="noopener noreferrer" className="relative block transition hover:-translate-y-1">
-              <BrowserFrame src={HERO[0].image} alt={HERO[0].name} url={HERO[0].url} eager />
-            </a>
-            <a
-              href={HERO[1].url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute -bottom-2 -start-4 w-1/2 transition hover:-translate-y-1 sm:-start-10"
-            >
-              <BrowserFrame src={HERO[1].image} alt={HERO[1].name} url={HERO[1].url} eager />
-            </a>
-            <a
-              href={HERO[2].url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute -end-3 -bottom-8 hidden w-[42%] transition hover:-translate-y-1 sm:block"
-            >
-              <BrowserFrame src={HERO[2].image} alt={HERO[2].name} url={HERO[2].url} eager />
-              {HERO[2].demo && (
-                <span className="absolute end-2 top-9 rounded-full border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
-                  {c.common.demo}
-                </span>
-              )}
-            </a>
-          </motion.div>
-        </div>
+type Store3D = { st: Record<string, number>; touch: () => void; focus: (i: number) => void; destroy: () => void };
+// Where each part is alone on top, as a share of the section's scroll.
+const STOPS = [0.13, 0.36, 0.56, 0.76];
 
-        {/* Proof in numbers */}
-        <div className="relative mx-auto mt-16 max-w-6xl px-5">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
-            {h.stats.map((s) => (
-              <div key={s.label} className="bg-[#0d0d14] p-5 sm:p-6">
-                <dt className="font-display text-3xl font-bold text-white sm:text-4xl">{s.value}</dt>
-                <dd className="mt-1.5 text-sm leading-snug text-zinc-400">{s.label}</dd>
-              </div>
+// An online store taken apart like a PC. The scroll removes one part after the
+// other and builds it back; the 3D can be turned and its parts picked.
+// Without motion or WebGL, still pictures of the same parts are shown instead.
+function Exploded() {
+  const { c } = useLang();
+  const t = c.home;
+  const box = useRef<HTMLElement>(null);
+  const [on, setOn] = useState(0);
+  const [whole, setWhole] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [live] = useState(() => matchMedia(MOTION).matches);
+
+  const goTo = (i: number) => {
+    const el = box.current;
+    if (!el || !live) return;
+    const from = el.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: from + (el.offsetHeight - innerHeight) * STOPS[i], behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !live) return;
+    const stack = el.querySelector<HTMLElement>(".stack")!;
+    const still = { open: 0, out3: 0, out2: 0, out1: 0, y: 1.4, zoom: 1, turn: -0.22 };
+    let store: Store3D | undefined, gone = false, step = 0;
+    const show = () => {
+      if (store) { Object.assign(store.st, still); store.touch(); }
+      else stack.style.setProperty("--p", String(still.open));
+    };
+    const tl = gsap.timeline({
+      defaults: { ease: "power2.inOut" },
+      onUpdate: show,
+      scrollTrigger: {
+        trigger: el, start: "top top", end: "bottom bottom", scrub: 0.7,
+        onUpdate: ({ progress: p }) => {
+          const n = p < 0.25 ? 0 : p < 0.46 ? 1 : p < 0.67 ? 2 : 3;
+          setWhole(p > 0.88);
+          setOn(n);
+          if (n !== step) { step = n; store?.focus(n); }
+        },
+      },
+    });
+    tl.to(still, { open: 1, y: 5, zoom: 0.98, duration: 1.1 }, 0)
+      .to(still, { turn: 0.3, duration: 10, ease: "none" }, 0)
+      .to(still, { out3: 1, y: 3.9, zoom: 1, duration: 1.1, ease: "power2.in" }, 1.9)
+      .to(still, { out2: 1, y: 2.3, zoom: 1.02, duration: 1.1, ease: "power2.in" }, 4)
+      .to(still, { out1: 1, y: 0.6, zoom: 1.03, duration: 1.1, ease: "power2.in" }, 6.1)
+      .to(still, { open: 0, y: 1.4, zoom: 1, duration: 0.5 }, 8.1)
+      .to(still, { out1: 0, duration: 0.7, ease: "power3.out" }, 8.1)
+      .to(still, { out2: 0, duration: 0.7, ease: "power3.out" }, 8.4)
+      .to(still, { out3: 0, duration: 0.7, ease: "power3.out" }, 8.7)
+      .to({}, { duration: 0.6 }, 9.4);
+
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      import("../three-store.js")
+        .then((m) => m.mount(stack, { onPick: goTo }))
+        .then((s: Store3D) => {
+          if (gone) return s.destroy();
+          store = s; show(); s.focus(step); setReady(true);
+        })
+        .catch(() => {}); // no WebGL: the still pictures stay
+    }, { rootMargin: "45% 0px" });
+    // not before the headline has finished moving
+    const wait = setTimeout(() => io.observe(el), 1700);
+    return () => { gone = true; clearTimeout(wait); io.disconnect(); tl.scrollTrigger?.kill(); tl.kill(); store?.destroy(); setReady(false); };
+  }, [live]);
+
+  return (
+    <div className={live ? "live" : undefined}>
+      <section className="boom" ref={box}>
+        <div className="in">
+          <div className="say">
+            <h2>{t.openTitle}</h2>
+            <p className="lead">{t.openText}</p>
+            <ol className={whole ? "whole" : undefined}>
+              {t.layers.map((l, i) => (
+                <li key={l.name} className={i === on ? "on" : undefined} onClick={() => goTo(i)}>
+                  <h3>{live ? <button type="button">{l.name}</button> : l.name}</h3>
+                  <p>{l.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={ready ? "stack ready" : "stack"}>
+            {["server", "board", "dash", "shop"].map((name, i) => (
+              <img key={name} src={`/images/layer-${name}.webp`} alt="" width={1200} height={860} loading="lazy" style={{ "--k": 1.5 - i } as React.CSSProperties} />
             ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Featured work */}
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionTitle title={h.featuredTitle} text={h.featuredText} />
-            <Link to="/projects" className="mb-10 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 hover:text-violet-200">
-              {c.common.allProjects} <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {FEATURED.map((id, i) => {
-              const meta = PROJECTS.find((p) => p.id === id)!;
-              const text = c.projects[id];
-              return (
-                <Reveal key={id} delay={i * 0.1}>
-                  <Link
-                    to={`/projects#${id}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111118] transition hover:-translate-y-1 hover:border-violet-400/40"
-                  >
-                    <div className="overflow-hidden">
-                      <img
-                        src={meta.image}
-                        alt={text.title}
-                        loading="lazy"
-                        className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-violet-300">{text.type}</span>
-                      <h3 className="mt-2 font-display text-xl font-semibold text-white">{text.title}</h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">{text.summary}</p>
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {meta.stack.slice(0, 4).map((t) => (
-                          <Chip key={t}>{t}</Chip>
-                        ))}
-                      </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
+            {ready && <p className="hint">{t.turn}</p>}
           </div>
         </div>
       </section>
+    </div>
+  );
+}
 
-      {/* Services */}
-      <section className="border-y border-white/5 bg-[#0d0d14] py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <SectionTitle title={h.servicesTitle} />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {h.services.map((s, i) => {
-              const Icon = SERVICE_ICONS[i];
-              return (
-                <Reveal key={s.title} delay={i * 0.08}>
-                  <div className="h-full rounded-2xl border border-white/10 bg-[#111118] p-6">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-violet-500/15 text-violet-300">
-                      <Icon size={22} />
-                    </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-white">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.text}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+function Quote() {
+  const { c } = useLang();
+  const t = c.home;
+  const [picked, setPicked] = useState<number[]>([0]);
+  const names = picked.map((i) => t.parts[i].name);
+  const text = `${t.waHello}\n${names.map((n) => `- ${n}`).join("\n")}\n`;
+  const toggle = (i: number) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));
 
-          <div className="mt-20 flex flex-wrap items-end justify-between gap-4">
-            <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{h.stackTitle}</h3>
-            <Link to="/skills" className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 hover:text-violet-200">
-              {h.allSkills} <ArrowRight size={16} />
-            </Link>
+  return (
+    <section className="sec" id="devis">
+      <div className="in">
+        <h2>{t.quoteTitle}</h2>
+        <p className="lead" style={{ marginTop: 18 }}>{t.quoteText}</p>
+        <div className="cols quote">
+          <div>
+            {t.parts.map((p, i) => (
+              <label className="part" key={p.name}>
+                <input type="checkbox" checked={picked.includes(i)} onChange={() => toggle(i)} />
+                <h3>{p.name}</h3>
+                <span>{p.text}</span>
+              </label>
+            ))}
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {STACK_GROUPS.map(({ id, icon: Icon }, i) => {
-              const g = c.skillsPage.groups.find((x) => x.id === id)!;
-              return (
-                <Reveal key={id} delay={i * 0.06}>
-                  <div className="h-full rounded-2xl border border-white/10 bg-[#111118] p-5">
-                    <div className="flex items-center gap-2.5">
-                      <Icon size={18} className="shrink-0 text-violet-300" />
-                      <h4 className="font-display text-sm font-semibold leading-tight text-white">{g.title}</h4>
-                    </div>
-                    <ul className="mt-4 space-y-1.5 text-sm text-zinc-400">
-                      {g.items.slice(0, 6).map((t) => (
-                        <li key={t} className="flex gap-2">
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-violet-400/70" />
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
-              );
-            })}
+          <div className="ticket">
+            <h3>{t.ticket}</h3>
+            <ul aria-live="polite">{names.length ? names.map((n) => <li key={n}>{n}</li>) : <li>{t.empty}</li>}</ul>
+            <dl><dt>{t.price}</dt><dd>{t.priceValue}</dd></dl>
+            <a className="btn" href={`${CONTACT.whatsapp}?text=${encodeURIComponent(names.length ? text : t.waHello + " ")}`} target="_blank" rel="noopener noreferrer">{t.sendWa}</a>
+            <Link className="lk" to="/contact" state={names.length ? { subject: names.join(", ") } : undefined}>{t.sendMail}</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const { c, lang } = useLang();
+  const t = c.home;
+  const page = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia(page);
+    mm.add(MOTION, () => {
+      // The headline is put together letter by letter, then the list slides in.
+      const split = SplitText.create(".open h1 span", { type: "words,chars", aria: "none" });
+      gsap.timeline({ onComplete: () => split.revert() })
+        .from(split.chars, assemble(0.022))
+        .from(".row", { xPercent: -14, opacity: 0, duration: 0.55, stagger: 0.06, ease: "back.out(1.5)", clearProps: "all" }, 0.45)
+        .from(".cols > .view", { x: 160, rotation: 5, duration: 0.8, ease: "back.out(1.3)", clearProps: "all" }, 0.6);
+      gsap.from(".part", { xPercent: -10, opacity: 0, duration: 0.55, stagger: 0.09, ease: "back.out(1.5)", clearProps: "all", scrollTrigger: { trigger: ".quote", start: "top 78%", once: true } });
+      gsap.from(".ticket", { x: 220, y: -90, rotation: 16, opacity: 0, duration: 0.95, ease: "back.out(1.4)", clearProps: "all", scrollTrigger: { trigger: ".ticket", start: "top 85%", once: true } });
+      const big = SplitText.create(".boom h2, #devis h2, .story h2", { type: "words", aria: "none" });
+      [".boom", "#devis", ".story"].forEach((s) => gsap.from(big.words.filter((w) => w.closest(s)), { yPercent: 70, rotation: 6, opacity: 0, duration: 0.6, stagger: 0.05, ease: "back.out(1.7)", scrollTrigger: { trigger: `${s} h2`, start: "top 88%", once: true } }));
+      return () => { split.revert(); big.revert(); };
+    });
+    return () => mm.revert();
+  }, [lang]);
+
+  useEffect(() => { ScrollTrigger.refresh(); }, [lang]);
+
+  return (
+    <div ref={page}>
+      <SEO />
+      <section className="in open">
+        <h1>{t.title.map((line) => <span key={line}>{line} </span>)}</h1>
+        <p className="lead">{t.intro}</p>
+        <Lines />
+      </section>
+      <Exploded />
+      <Quote />
+      <section className="sec story">
+        <div className="in two">
+          <h2>{t.storyTitle}</h2>
+          <div>
+            <p className="lead">{c.aboutPage.bio[2]}</p>
+            <p className="lead">{c.aboutPage.bio[1]}</p>
+            <p className="acts">
+              <Link className="lk" to="/about">{t.storyMore}</Link>
+              <Link className="lk" to="/skills">{t.skillsMore}</Link>
+            </p>
           </div>
         </div>
       </section>
-
-      {/* Call to action */}
-      <section className="py-24">
-        <Reveal className="mx-auto max-w-6xl px-5">
-          <div className="relative overflow-hidden rounded-3xl border border-violet-400/20 bg-gradient-to-br from-violet-600/25 via-[#13101f] to-[#0d0d14] px-6 py-14 text-center sm:px-12">
-            <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-violet-500/25 blur-[100px]" />
-            <h2 className="relative font-display text-3xl font-bold text-white sm:text-5xl">{h.ctaTitle}</h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-lg text-zinc-300">{h.ctaText}</p>
-            <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-zinc-900 transition hover:bg-violet-100"
-              >
-                {h.ctaButton} <ArrowRight size={18} />
-              </Link>
-              <a
-                href={CONTACT.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3.5 font-semibold text-white transition hover:border-white/40"
-              >
-                WhatsApp <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-    </>
+    </div>
   );
 }
